@@ -1,79 +1,38 @@
-# 🐾 Mundo Animal
+# Mundo Animal - Sistema de gerenciamento de petshop (Parte 2)
 
-Sistema web de gestão para petshop, com cadastro de clientes, funcionários, animais e atendimentos, painel com métricas e geração de relatórios.
+Link do sistema hospedado: _(preencher após o deploy)_
 
-🔗 **Acesse o projeto:** [Mundo Animal](https://raphael-henrique-dev.github.io/Mundo_Animal/index.html)
+## Tecnologias
+- **Ambiente(s) de desenvolvimento:** _(ex.: VS Code)_
+- **Servidor web:** Apache 2.4 (container `php:8.3-apache`); em desenvolvimento, servidor embutido do PHP
+- **Linguagem:** PHP 8.3 (puro, sem framework), arquitetura MVC própria
+- **SGBD:** SQLite 3 (via PDO) - arquivo `database/petshop.sqlite`, criado automaticamente
+- **Frameworks:** nenhum no back-end; Bootstrap 5.2.1 no front-end
+- **Bibliotecas:** Bootstrap 5.2.1 e Bootstrap Icons 1.13.2 (via CDN)
 
-> ⚠️ Este é um projeto de front-end com **dados mockados (artificiais)** para fins de demonstração. Nenhuma informação é enviada a um servidor ou salva no navegador: ao recarregar a página, os dados voltam ao estado original.
+## Estrutura (MVC)
+```
+public/        único diretório exposto (index.php = front controller, assets/)
+app/core/      Router, Database, Model, Controller, CrudController
+app/models/    Cliente, Funcionario, Animal, Atendimento
+app/controllers/
+app/views/     layout/ (header, footer), home/, crud/ (tabela + relatório)
+database/      schema.sql
+```
 
----
+## Instalação e execução local
+Requisito: PHP 8.1+ com extensão `pdo_sqlite` (já vem habilitada na maioria das instalações).
+```
+php -S localhost:8000 -t public public/index.php
+```
+Acesse http://localhost:8000. Não há etapa de instalação além disso.
 
-## 📋 Funcionalidades
+## Execução com Docker
+```
+docker build -t mundo-animal .
+docker run -p 8080:80 mundo-animal
+```
+Acesse http://localhost:8080. Para manter os dados entre execuções: `-v $(pwd)/database:/var/www/html/database`.
 
-- **Dashboard (página inicial):** gráfico de atendimentos por mês, faturamento, total de atendimentos do mês e distribuição por status.
-- **Gestão de entidades:** páginas dedicadas para **clientes**, **funcionários**, **animais** e **atendimentos**, cada uma com tabela de registros.
-- **Cadastrar, alterar e remover:** operações feitas por meio de um modal com formulário.
-- **Seleção de linhas:** os botões *Alterar* e *Remover* só são habilitados depois de selecionar um registro (por clique ou pelo teclado, com Enter ou Espaço).
-- **Relatórios com filtros:** cada página de entidade possui uma seção de relatório com filtros específicos, prévia dos resultados e total de registros.
-- **PDF (simulado):** após gerar o relatório, é possível abrir uma visualização que simula o PDF, com título, filtros aplicados, data de emissão, tabela e total.
-
-### Filtros dos relatórios
-
-| Página | Filtros disponíveis |
-|---|---|
-| Clientes | Nome, Rua, Nascimento (de/até) |
-| Funcionários | Nome, Cargo, Nascimento (de/até) |
-| Animais | Nome, Espécie, Sexo, Responsável, Nascimento (de/até) |
-| Atendimentos | Cliente, Animal, Funcionário, Status, Data (de/até) |
-
-O relatório lê os dados da tabela exibida na página, então registros cadastrados, alterados ou removidos pelo modal passam a fazer parte dele. As opções dos filtros de seleção também são montadas a partir dos valores existentes na tabela.
-
----
-
-## 🛠️ Tecnologias
-
-- HTML5
-- CSS3
-- [Bootstrap 5.2.1](https://getbootstrap.com/docs/5.2/)
-- [Bootstrap Icons 1.13.2](https://icons.getbootstrap.com/)
-- JavaScript (vanilla, sem frameworks)
-
-Bootstrap e Bootstrap Icons são carregados por CDN, portanto é necessário ter conexão com a internet para a página ser exibida corretamente.
-
-
----
-
-## 🚀 Como executar localmente
-
-1. Clone o repositório:
-
-   ```bash
-   git clone https://github.com/raphael-henrique-dev/Mundo_Animal.git
-   ```
-
-2. Entre na pasta do projeto:
-
-   ```bash
-   cd Mundo_Animal
-   ```
-
-3. Abra o arquivo `index.html` no navegador, ou sirva a pasta com uma extensão como o **Live Server** do VS Code.
-
-Não há dependências para instalar nem etapa de build.
-
----
-
-## 📌 Observações
-
-- Os dados exibidos são fictícios, e os CPFs aparecem mascarados (`***.***.***-00`).
-- As operações de cadastro, alteração e remoção atuam apenas na tabela da página aberta, sem persistência.
-- A geração de PDF é uma simulação: nenhum arquivo é criado ou baixado.
-
----
-
-## 👥 Autores
-
-| Nome | RA |
-|---|---|
-| Pedro Henrique Martins Alcantara | 145130 |
-| Raphael Henrique Teixeira e Silva | 147190 |
+## Funcionalidades
+Cadastro, consulta, alteração e remoção de clientes, funcionários, animais e atendimentos, e relatório (com filtros) de cada entidade.
