@@ -50,7 +50,7 @@
             <?php endif; ?>
         </section>
 
-        <!-- relatório (usa o relatorio.js existente, lendo as linhas da tabela acima) -->
+        <!-- relatório reaproveita o relatorio.js da parte 1 do trabalho, lendo as linhas da tabela acima) -->
         <section class="operacoesEntidade"
                  data-relatorio-entidade="<?= e($entidade) ?>"
                  data-relatorio-titulo="Relatório de <?= e(mb_strtolower($titulo)) ?>"

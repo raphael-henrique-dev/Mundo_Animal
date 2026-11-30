@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Controller base das 4 entidades. Os filhos só declaram:
+ * Controller base das 4 entidades. os filhos possuem:
  *   - propriedades (model, rota, entidade, título...)
  *   - campos()  -> definição dos campos (usada na validação, na tabela e no modal)
  *   - filtros() -> filtros do relatório
@@ -14,23 +14,21 @@ abstract class CrudController extends Controller
     protected string $titulo;           // ex.: Clientes
     protected string $rotuloSingular;   // ex.: Cliente
 
+    // comentário pro vscode entender a estrutura do array/objeto
     /** @return array<int, array{name:string,label:string,type:string,required?:bool,opcoes?:array,exibir?:string}> */
     abstract protected function campos(): array;
 
     /** @return array<int, array{id:string,rotulo:string,tipo:string,coluna:int}> tipo: texto|igual|data-de|data-ate */
-    protected function filtros(): array
-    {
+    protected function filtros(): array {
         return [];
     }
 
-    protected function linhas(): array
-    {
+    protected function linhas(): array {
         return ($this->model)::todos();
     }
 
     // GET /entidade  -> tabela + relatório
-    public function index(): void
-    {
+    public function index(): void {
         $this->view('crud/index', [
             'titulo'         => $this->titulo,
             'entidade'       => $this->entidade,

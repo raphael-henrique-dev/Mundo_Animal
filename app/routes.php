@@ -1,5 +1,5 @@
 <?php
-/** @var Router $router */
+/** @var Router $router comentário do PHPDoc pro vscode entender que a $router já existe*/
 
 $router->add('GET', '/', 'HomeController', 'index');
 
@@ -11,9 +11,9 @@ $entidades = [
 ];
 
 foreach ($entidades as $rota => $controller) {
-    $router->add('GET',  $rota,                  $controller, 'index');     // lista + relatório
-    $router->add('GET',  "$rota/{id}",           $controller, 'show');      // consulta (JSON)
-    $router->add('POST', $rota,                  $controller, 'store');     // cadastro
-    $router->add('POST', "$rota/{id}/atualizar", $controller, 'update');    // alteração
-    $router->add('POST', "$rota/{id}/remover",   $controller, 'destroy');   // remoção
+    $router->add('GET',  $rota, $controller, 'index'); // endpoint da home
+    $router->add('GET',  "$rota/{id}", $controller, 'show');
+    $router->add('POST', $rota, $controller, 'store');
+    $router->add('POST', "$rota/{id}/atualizar", $controller, 'update');    
+    $router->add('POST', "$rota/{id}/remover", $controller, 'destroy');   
 }
